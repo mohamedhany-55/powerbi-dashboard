@@ -1,0 +1,38 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name":  "kpiUnitsSold",
+    "position":  {
+                     "x":  1524,
+                     "y":  20,
+                     "z":  5000,
+                     "height":  150,
+                     "width":  356,
+                     "tabOrder":  5000
+                 },
+    "visual":  {
+                   "visualType":  "card",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "sales_2025"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Units Sold"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Units Sold",
+                                                                                           "queryRef":  "sales_2025.Units Sold"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true
+               }
+}

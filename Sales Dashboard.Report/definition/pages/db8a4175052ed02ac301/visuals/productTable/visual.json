@@ -1,0 +1,116 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name":  "productTable",
+    "position":  {
+                     "x":  1220,
+                     "y":  630,
+                     "z":  10000,
+                     "height":  430,
+                     "width":  680,
+                     "tabOrder":  10000
+                 },
+    "visual":  {
+                   "visualType":  "tableEx",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "sales_2025"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "Product"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Product",
+                                                                                           "queryRef":  "sales_2025.Product"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "sales_2025"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Orders"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Orders",
+                                                                                           "queryRef":  "sales_2025.Orders"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "sales_2025"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Total Revenue"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Total Revenue",
+                                                                                           "queryRef":  "sales_2025.Total Revenue"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "sales_2025"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Total Profit"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Total Profit",
+                                                                                           "queryRef":  "sales_2025.Total Profit"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "sales_2025"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Profit Margin"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Profit Margin",
+                                                                                           "queryRef":  "sales_2025.Profit Margin"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true,
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027Product Performance\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                }
+                                                                                   }
+                                                                }
+                                                            ]
+                                              }
+               }
+}
