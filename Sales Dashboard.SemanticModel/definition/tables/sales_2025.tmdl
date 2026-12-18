@@ -1,0 +1,146 @@
+table sales_2025
+	lineageTag: 83c3a19a-717b-4f25-852b-2ea7596d09b0
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 684ac809-e209-428d-9662-e7bb037b442e
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5c391265-0a10-4ca3-b5ed-a6aeaa9399be
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 209b7a97-4bc0-4701-9ead-e1310eb13b8f
+			defaultHierarchy: LocalDateTable_ca7ffc55-e44c-423b-8687-ba86076fdbf2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Region
+		dataType: string
+		lineageTag: 45efbdb3-1d2c-4168-ac18-a98e80ec0009
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 9083b329-2a59-4403-8936-bde42f8643c1
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: a3ff6639-219e-4a98-90df-3e3d5bdb5311
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 26668736-abd8-4cb6-af4b-8e0324d2ad8c
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units
+		dataType: int64
+		formatString: 0
+		lineageTag: c9cef1f3-47e5-40da-a45c-44a1ff0ae0af
+		summarizeBy: sum
+		sourceColumn: Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: f4ef05f7-756b-4cd0-9cf4-d2e492dc5067
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue
+		dataType: double
+		lineageTag: 7b2a274b-cd9a-425c-b0b2-997712558547
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		lineageTag: 3ab49182-7351-40ac-8dea-29c5a78cc6e8
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		lineageTag: cab10275-d16a-47f7-bbf4-776d1e57efe2
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Revenue' = SUM(sales_2025[Revenue])
+		formatString: \$#,0
+
+	measure 'Total Profit' = SUM(sales_2025[Profit])
+		formatString: \$#,0
+
+	measure 'Profit Margin' = DIVIDE([Total Profit], [Total Revenue])
+		formatString: 0.0%
+
+	measure Orders = COUNTROWS(sales_2025)
+		formatString: #,0
+
+	measure 'Units Sold' = SUM(sales_2025[Units])
+		formatString: #,0
+
+	column MonthNum = MONTH(sales_2025[OrderDate])
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+	column Month = FORMAT(sales_2025[OrderDate], "MMM")
+		dataType: string
+		summarizeBy: none
+		sortByColumn: MonthNum
+
+	partition sales_2025 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ahmed Saleh\Downloads\boss\powerbi-sales-demo\sales_2025.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderID", Int64.Type}, {"OrderDate", type date}, {"Region", type text}, {"Channel", type text}, {"Category", type text}, {"Product", type text}, {"Units", Int64.Type}, {"UnitPrice", type number}, {"Revenue", type number}, {"Cost", type number}, {"Profit", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

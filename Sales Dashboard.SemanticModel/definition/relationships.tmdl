@@ -1,0 +1,5 @@
+relationship 209b7a97-4bc0-4701-9ead-e1310eb13b8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: sales_2025.OrderDate
+	toColumn: LocalDateTable_ca7ffc55-e44c-423b-8687-ba86076fdbf2.Date
+
