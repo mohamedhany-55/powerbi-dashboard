@@ -1,0 +1,23 @@
+# Power BI local files (per-user settings and data cache)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Secrets and environment files
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Editor / IDE settings
+.vscode/
+.idea/
+
+# Windows system files
+Thumbs.db
+desktop.ini
+
+# Temporary and backup files
+*.tmp
+*.bak
+~$*
